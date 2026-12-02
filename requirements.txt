@@ -12,6 +12,8 @@ openfermion >= 1.0 # can not be smaller than 1.0
 qulacs # default simulator (best integration), remove if the installation gives you trouble and just install one of the other supported backend. Version restriction only for noise models, otherwise the new version is fine
 excitationsolve
 dill # QCircuit.save and QCircuit.load
+pauliengine # faster QubitHamiltonian arithmetics, used automatically when installed (disable with TEQUILA_DISABLE_PAULIENGINE=1)
+
 
 #optional quantum backends
 #cirq >= 0.9.2 #
