@@ -718,6 +718,43 @@ class QCircuit:
 
         return QCircuit(gates=new_gates)
 
+    def save(self, filename):
+        """
+        Save the circuit in a binary file with dill (pickle can not store the lambdas inside Objective parameters).
+        Load with QCircuit.load. Only load files you trust, loading can execute code.
+
+        Parameters
+        ----------
+        filename:
+            the binary file
+        """
+        import dill
+
+        with open(filename, "wb") as f:
+            dill.dump(self, f)
+
+    @classmethod
+    def load(cls, filename):
+        """
+        Load a circuit saved with QCircuit.save
+
+        Parameters
+        ----------
+        filename:
+            the binary file
+
+        Returns
+        -------
+        QCircuit
+        """
+        import dill
+
+        with open(filename, "rb") as f:
+            circuit = dill.load(f)
+        if not isinstance(circuit, cls):
+            raise TequilaException("{} does not contain a {}".format(filename, cls.__name__))
+        return circuit
+
 
 class Moment(QCircuit):
     """
