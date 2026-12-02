@@ -472,7 +472,7 @@ def test_save_load(tmp_path):
     U = Ry(Variable(((0, 1), "D")) ** 2, 0) + ExpPauli("X(0)Y(1)", angle="c")
     U += Trotterized(generator=paulis.X(0) + paulis.Z(1), angle=Variable("t") * numpy.pi)
     U.save(tmp_path / "U.bin")
-    U2 = tq.QCircuit.load(tmp_path / "U.bin")
+    U2 = QCircuit.load(tmp_path / "U.bin")
     assert U2.extract_variables() == U.extract_variables()
     values = {k: 0.3 for k in U.extract_variables()}
     assert numpy.allclose(simulate(U, values).to_array(), simulate(U2, values).to_array())
